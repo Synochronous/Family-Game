@@ -1,0 +1,22 @@
+FAMILY GAME V47 — DUPLICATE-SAFE CURSES, FOUR-CORRECT BREAK, AND HINT ESCALATION
+
+Gameplay curses
+- A player cannot receive the same non-stackable curse more than once while it is active. Bomb Board remains stackable.
+- Infection skips recipients who already have the selected curse; the selected player remains immune. The infection description and history report the number of skipped duplicates.
+- Curse expiration remains 8 total correct answers OR 4 consecutive correct answers OR 15 completed turns belonging to the affected player, whichever occurs first.
+
+Hint risk
+- Team-wide safe-hint counts persist across questions for the current game and reset when a new game starts.
+- Existing risk increase remains a random 10–16 percentage points scaled by clue value / 1500 after each safe hint.
+- On the team’s second safe hint, one additional surcharge applies once: $250 +5pp, $500 +5pp, $750 +6pp, $1,000 +7pp, $1,250 +7pp, $1,500 +8pp.
+- Risk remains capped at 95%; starting risk remains 10%.
+
+Wrong-answer and timeout penalties on regular board clues
+- $250 and $500: 1/5 of original clue value.
+- $750: 1/4 of original clue value.
+- $1,000, $1,250, and $1,500: 1/2 of original clue value.
+- The penalty is calculated from the original board value, so board multipliers/boosts do not inflate the penalty. Existing Mystery Question and Mystery Mix-In penalty rules are unchanged.
+
+Validation
+- Node syntax check and JSON parsing performed.
+- Automated browser/Samsung TV playthrough not performed.

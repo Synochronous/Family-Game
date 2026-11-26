@@ -1,0 +1,51 @@
+FAMILY GAME V46 — FADE RATE & VALUE-SCALED HINT RISK
+
+Changes
+- Fading Question removes one character every 1.5 seconds.
+- Fading Answers removes one character from each answer every 1.5 seconds.
+- Beginning-of-word letters retain the higher removal weight.
+- Hint risk still starts at 10% and remains capped at 95%.
+- After a hint avoids triggering the curse wheel, the existing random 10–16 percentage-point increase is multiplied by clue_value / 1500.
+- This gives smaller increases for low-value clues and preserves the full existing increase for $1,500 clues.
+- The risk is team-scoped and persists between questions for the current game, as in the previous version.
+
+Question-bank distribution
+- 288 normal clues across 6 categories.
+- 48 clues at each of the six values ($250, $500, $750, $1,000, $1,250, $1,500).
+
+Value-scaled increase per safe hint
+| Clue value | Increase per safe hint |
+|---:|---:|
+| $250 | +1.7 to +2.7 percentage points |
+| $500 | +3.3 to +5.3 percentage points |
+| $750 | +5.0 to +8.0 percentage points |
+| $1,000 | +6.7 to +10.7 percentage points |
+| $1,250 | +8.3 to +13.3 percentage points |
+| $1,500 | +10.0 to +16.0 percentage points |
+
+Exact sequential-risk calculation (single penalty roll, 10% start, random integer 10–16 scaled by clue value; process stops when a roll triggers):
+| Clue value | Chance of trigger within first 2 hint attempts | Expected risk on next hint after 2 safe hints | Chance within first 3 sequential attempts |
+|---:|---:|---:|---:|
+| $250 | 21.0% | 14.3% | 32.3% |
+| $500 | 22.9% | 18.7% | 37.3% |
+| $750 | 24.9% | 23.0% | 42.1% |
+| $1,000 | 26.8% | 27.3% | 46.8% |
+| $1,250 | 28.8% | 31.6% | 51.3% |
+| $1,500 | 30.7% | 35.9% | 55.6% |
+
+Interpretation
+- The first hint remains 10% at every tier; value scaling affects risk accumulation after a safe hint.
+- After two safe hints at the same value tier, expected risk for the next hint rises monotonically from 14.3% at $250 to 35.9% at $1,500.
+- Across the first two hint attempts, cumulative trigger probability rises from 21.0% to 30.7% across the value range.
+- The third-attempt statistic is a sequential comparison across questions; the normal hint allowance still limits $1,000–$1,500 questions to two remaining choices.
+- Double Roll, when active, still makes two independent rolls and therefore has a higher effective trigger probability than the single-roll figures shown here.
+
+Validation
+- Node JavaScript syntax check passed.
+- Parsed 4 root JSON files.
+- 288 normal questions validated; 48 at each clue value.
+- 11 curse definitions; no duplicate IDs.
+- Reverse Answers and Double Wrong remain absent.
+- Fading interval and on-screen wording both use 1.5 seconds.
+- Proportional risk increments increase monotonically with clue value.
+- Full interactive browser / Samsung TV playthrough not performed.

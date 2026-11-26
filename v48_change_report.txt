@@ -1,0 +1,24 @@
+FAMILY GAME V48 — BOMB SELECTION PENALTY FIX & HALF TIME STACKING
+
+Changes
+1. Bomb Board penalties now execute once from the board-tile selection path, before Coin Flip / Mystery routing changes the selected clue path.
+2. The Bomb check uses the exact category and value of the tile clicked, plus the selecting player's ID and team index captured at click time. It no longer relies on mutable current-player/current-team state after asynchronous routing.
+3. A selected Bomb clue deducts one-quarter of the original board clue value from the selecting team's score, updates the affected player's lost-points statistic, records history, and displays the penalty notification.
+4. Removed the previous branch-local Bomb penalty calls so one click cannot accidentally skip the penalty on a different routing branch or apply it more than once.
+5. Half Time is now stackable up to two active instances per player. Each stack halves the timer; one stack leaves 1/2 time and two stacks leave 1/4 time. A third stack is rejected.
+6. Half Time stack limits are enforced for both ordinary curse-wheel assignments and Infection. Infection can give an eligible player a second Half Time stack but skips players already at two.
+7. Other curses remain non-stackable. Bomb Board remains stackable without a cap.
+8. Active curse rows display “Half Time ×2” when the affected player has both stacks. Curse descriptions and host instructions were updated.
+
+Validation
+- Node.js syntax check passed for main.js.
+- Targeted Node tests passed for Bomb deduction, original-value calculation, selecting-team ownership, player statistics, non-bomb tiles, and single-application behavior.
+- Targeted Node tests passed for Half Time one-stack and two-stack timer scaling, active-timer halving on each stack, two-stack cap, and preservation of non-stackable curses / stackable Bomb Board.
+- Static selection-path check confirms exactly one Bomb penalty call, using the captured selecting player/team, before event routing.
+- All four root JSON files parsed successfully.
+- All 288 normal Jeopardy questions validated: 48 at each of the six value tiers, four A–D choices, valid answer letters, unique IDs.
+- All 155 HTML IDs are unique and all referenced local assets resolve.
+- CSS parsing passed; style.css was not changed.
+
+Testing limitation
+A complete interactive browser and Samsung TV playthrough was not available in this environment. The checks above validate syntax, package data, and targeted mechanics, but do not certify every live interaction or device-specific behavior.

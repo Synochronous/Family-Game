@@ -1,0 +1,15 @@
+FAMILY GAME V41 — DISRUPTION AND HINT MECHANICS
+
+Changes
+- Board disruption base chance: 5%.
+- Board disruption chance increase after a failed roll: +5 percentage points.
+- Chance remains capped at 100%. Successful disruption resets the next-roll chance to 5%. An unavailable event pool is not treated as a failed roll.
+- Corrected the host help text to match the runtime probability values.
+- Forced-ending an unresolved regular Jeopardy clue during an active board disruption now consumes that team's affected disruption turn. It does not count as a normally answered clue, award/deduct points, or trigger a new disruption roll.
+- Removed the high-value-only 50/50 hint behavior.
+- Hints now appear on regular Jeopardy clues at every value, except Mystery Questions. Each hint removes one wrong answer, with a strict maximum of two removals per question.
+- Existing per-team hint penalty chance remains in effect; a successful hint roll continues to increase that team's future chance by the existing 10–16 percentage-point range.
+
+Not yet reworked in this iteration
+- The old curse/punishment wheel and social-style curses remain pending replacement by gameplay curses. Punishments are not yet removed from the runtime in this intermediate build.
+- The WWTBAM/Representative mode retains its separate 50/50 lifeline. The removed 50/50 behavior is the high-value Jeopardy hint shortcut; two ordinary hints now provide the same final two-answer state.

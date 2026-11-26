@@ -1,0 +1,44 @@
+FAMILY QUIZ — V53 CHANGE REPORT
+================================
+
+Birthday Boy finale: single-tile mini-Jeopardy
+
+What changed
+------------
+1. The regular Jeopardy board remains unchanged during the configured normal-question phase. The Birthday Boy finale does not appear before the configured normal question limit is reached.
+2. Once the regular question limit is complete, the regular board is replaced by a mini-board containing exactly one category (BIRTHDAY BOY) and exactly one selectable tile.
+3. The single tile has one fixed base value of $250 and displays the number of unused Birthday Boy questions remaining. There are no separate tiles for individual interview questions because all questions share the same base value.
+4. The host chooses the finale format once in Game Setup:
+   - 3-Question Bundle: each selection of the single tile randomly selects up to three unused Birthday Boy questions and presents them in sequence.
+   - Individual Questions: each selection of that same tile randomly selects one unused Birthday Boy question.
+5. Players take turns selecting the tile. After a selection is finished, the board returns with the updated remaining-question count. In Bundle mode, if fewer than three questions remain, the final selection contains only the remaining question or questions.
+6. The round ends after all 16 Birthday Boy questions have been used, then the final results are displayed.
+7. The fixed $250 base value is used for each Birthday Boy question. The existing team streak system remains: each consecutive correct answer increases the multiplier by 0.1 (first correct answer pays at x1.1), capped at x2.0; a wrong answer or timeout resets that team's streak. Correct answers pay immediately. There is no bundle-completion bonus.
+8. Corrected the question context label so a short final bundle is still identified as a bundle, even if it contains only one or two remaining questions.
+9. Removed obsolete Birthday question-picker behavior and old visible/internal naming from the active app code. The active data key is `birthdayQuestions`; the template and instructions describe the actual random tile-selection flow.
+
+Question data
+-------------
+- 16 Birthday Boy interview entries retained.
+- Each entry contains exactly one multiple-choice question with four answer choices and a valid correct-answer index.
+- The two interview prompts without supplied answers remain excluded; no answers were invented.
+- The 288 regular Jeopardy question pool is retained.
+
+Validation performed
+--------------------
+- `node --check main.js`: passed.
+- `questions.json` parsed successfully.
+- Question pool validation: 288 normal questions and 16 Birthday Boy questions; unique Birthday IDs; one question per entry; four options per question; valid correct-answer indexes.
+- Headless Chromium interaction tests using the app HTML/CSS/JavaScript and mocked local JSON responses:
+  - Bundle mode consumed all 16 questions over 6 tile selections (five selections of three questions, then one remaining question).
+  - Individual mode consumed all 16 questions over 16 tile selections.
+  - Both modes showed exactly one category and one selectable tile, with a $250 value and the correct remaining-question counter.
+  - The Birthday Boy finale did not appear before the configured normal-question limit in tests using a two-question limit.
+  - A timeout advanced to the next question in a bundle; completing that selection returned to the board with 13 questions remaining.
+  - No uncaught browser JavaScript errors were recorded in the test runs.
+- ZIP archive integrity check: passed.
+
+Not included / not tested
+-------------------------
+- No online-server, networking, mobile-client, or desktop-client redesign was started; that is a separate upcoming revision.
+- Physical Samsung TV testing and a full real-device playthrough have not been performed.

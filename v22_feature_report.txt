@@ -1,0 +1,59 @@
+NOTE — HISTORICAL VERSION
+========================
+This report describes the event behavior in its original version. Version 36 supersedes it: Scoreboard Events are board-wide, non-scoring disruptions; Birthday Events are a separate positive-only pool used only during the Birthday Finale after the normal question limit.
+
+FAMILY GAME v22 — FEATURE IMPLEMENTATION REPORT
+
+Base version: v21_balanced_science_no_calculus
+
+1. OPTIONAL BIRTHDAY FINALE
+- Jeopardy setup now has an optional Birthday person field.
+- Leave the field blank to retain the normal end-of-game behavior.
+- If a name is entered, the normal Jeopardy question cap becomes the transition point into a mandatory birthday finale, regardless of the selected win-condition setting.
+- At the cap, the Jeopardy board is replaced by one large selectable card displaying the entered name.
+- Selecting it starts exactly three birthday-round questions.
+- The built-in question set is general birthday/calendar reasoning trivia. The entered name labels the round; the questions are not personalized to that person.
+
+2. BIRTHDAY SCORING
+- Each correct answer adds $200 to the birthday-round base payout.
+- Incorrect answers and timeouts add no points but never deduct points.
+- Three correct answers apply a x1.5 multiplier to the base payout. This replaces the old x2-style perfect-bundle multiplier.
+- The payout is awarded to the team that owns the final normal Jeopardy question / starts the birthday finale.
+
+3. SCOREBOARD EVENTS
+- Added a Scoreboard Events button beside the Jeopardy leaderboard.
+- The event menu lists the normal question-event weights and the separate birthday scoreboard-event pool.
+- After each of the three birthday questions is answered or times out, an independent fixed 20% event roll occurs.
+- Four scoreboard events are available. Each adds a positive fixed bonus; none can deduct points.
+- Event bonuses are added to the birthday payout. They do not replace the x1.5 perfect-bundle multiplier.
+- The event chance does not ramp and does not use the normal question-event fairness gate.
+
+4. CALCULATOR AND FUNCTION GRAPHER
+- Added Calculator / Graph buttons to the Jeopardy screen, representative-mode screen, and question screen.
+- Press G to open the tools; Escape or Close shuts the modal.
+- Opening the tools during a timed question pauses the question timer; closing resumes it if the question is still active.
+- Scientific calculator supports arithmetic, parentheses, powers, implicit multiplication, pi, e, and sin/cos/tan, inverse trig, sqrt, abs, log, ln, exp, floor, ceil, and round. Trigonometric functions use radians.
+- Graphing canvas supports up to four expressions, semicolon/newline separation, x-based functions, y = ... and f(x) = ... forms, and editable x/y bounds.
+- The expression parser is a small explicit parser; it does not use eval or execute user-entered JavaScript.
+
+5. MATHEMATICAL TYPOGRAPHY
+- Question text, answer choices, and explanations now convert caret exponents and underscore indices to Unicode superscript/subscript characters when possible.
+- Examples: x^2 becomes x²; a_{12} becomes a₁₂.
+- Existing Unicode math such as cm² remains unchanged.
+
+6. PRESERVED CONTENT
+- The 288-question bank, all six categories, the no-calculus Math bank, events.json, and the previous question-bank quality report are unchanged from v21.
+- Existing question-event behavior, mystery questions, representative mode, styling system, and scoring code remain in place except where needed for the new finale/tools.
+
+7. VALIDATION PERFORMED
+- JavaScript syntax check passed with Node.js.
+- HTML ID audit found no duplicate IDs; all newly added static DOM references resolve.
+- Calculator/parser unit checks passed for powers, unary signs, implicit multiplication, parentheses, constants, and common functions.
+- Superscript/subscript rendering helper checks passed.
+- Birthday question count, answer-option count, correct-answer indices, and positive-only event definitions checked.
+- Birthday end-condition logic checked for both configured-name and blank-name cases.
+- Original question and event data compared byte-for-byte with v21.
+- ZIP archive integrity checked after packaging.
+
+LIMITATION
+- Static checks and parser tests were performed. A full interactive browser/TV smoke test was not completed in this environment. Please test the setup-to-finale flow and the graph UI on the target device before hosting a live game.

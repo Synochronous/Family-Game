@@ -1,0 +1,38 @@
+FAMILY GAME V50 CHANGE REPORT
+============================
+
+Base archive: family_game_v49_birthday_single_question_streaks.zip
+Output archive: family_game_v50_birthday_bundle_and_individual_modes.zip
+
+Birthday Boy menu
+-----------------
+- Restored the classic 3-Question Bundle option.
+- Added/retained the Individual Question option.
+- Bundle mode randomly selects three unused individual question entries and presents them sequentially.
+- Individual mode lets the host choose one unused entry from the pool.
+- Each selected entry is marked used, so it cannot be selected again.
+- The 3-question option is disabled when fewer than three unused questions remain; individual mode remains available while any questions remain.
+
+Scoring and streaks
+-------------------
+- Both modes use the same team-based streak multiplier.
+- Each consecutive correct answer increases the multiplier by 0.1, capped at x2.0.
+- The first correct answer in a fresh streak pays at x1.1.
+- Wrong answers and timeouts reset that team's streak.
+- Correct answers pay immediately using that question's randomized $100-$250 base value and current multiplier.
+- There is no extra 3-question bundle completion bonus.
+
+Preserved from V49
+------------------
+- 16 Birthday Boy interview questions, each with four child-appropriate answer choices.
+- 288 normal Jeopardy questions.
+- V48 Bomb Board fix and Half Time stacking behavior.
+- Existing curses, events, question systems, and other game content.
+
+Validation
+----------
+- node --check main.js: passed.
+- questions.json parse and Birthday Boy question validation: passed.
+- All 16 Birthday Boy entries contain one question, four choices, and a valid correctAnswer index.
+- ZIP integrity check: run before delivery.
+- Full browser/Samsung TV playthrough was not performed; runtime UI behavior should still be tested in the target browser/device.

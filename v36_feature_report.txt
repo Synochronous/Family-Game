@@ -1,0 +1,92 @@
+FAMILY GAME V36 — SEPARATE SCOREBOARD AND BIRTHDAY EVENTS
+=========================================================
+
+BASE
+----
+- Based on v35. Retains the 288-question standard Jeopardy bank, 24 mystery
+  source questions (12-question in-game pool), Math accessibility changes,
+  revised point penalties, larger answer text, offline MathJax assets, sound
+  effects, and Birthday Boy interview template.
+- Background/menu music, question soundtracks, music controls, and music files
+  remain removed. The independent Sound Effects control and generated SFX
+  remain in place.
+
+SCOREBOARD EVENTS — BOARD-WIDE DISRUPTIONS
+-----------------------------------------
+- Separate system from both normal per-question events and Birthday Events.
+- The Scoreboard Events button is above the board. A persistent Scoreboard
+  Events panel is directly below the board, showing the event pool, live
+  trigger status, and recent event history.
+- The current board-wide pool has three non-scoring events:
+  1. Category Mix-Up: category headings are shuffled between columns while
+     each column retains its original category's question pool.
+  2. X Marks the Board: category headings are hidden behind X labels; the
+     actual category is revealed after a tile is selected.
+  3. Crossed Wires: the remaining question pools are shuffled between columns
+     independently at each dollar value. Each visible cell displays the remaining
+  count from the source pool it actually maps to, and the true category is shown
+  in-question.
+- Every event affects the shared board and therefore all teams/players equally.
+  No points are added or deducted by these events.
+- The first trigger roll occurs after a completed regular Jeopardy question at
+  5%. Every failed roll adds 2.5 percentage points, capped at 100%.
+- A successful trigger selects one event and a random duration of 1–2 complete
+  player rotations. A rotation is complete only after every assigned player
+  has taken one turn; duplicate turns do not shorten it. Completed Jeopardy,
+  Mystery, and Birthday Boy/Papa turns count toward this duration.
+- The question that produces the successful roll is resolved first and does
+  not count toward the newly started event. The event is announced after
+  Continue returns to the board and affects following turns.
+- While an event is active, no new trigger roll is attempted and the chance
+  does not increase. When the event ends, the next roll restarts at 5%.
+- Scoreboard Events stop at the configured normal-question limit and do not
+  continue into mystery questions, Papa bundles, or the Birthday Finale.
+
+BIRTHDAY EVENTS — BIRTHDAY FINALE ONLY
+-------------------------------------
+- Birthday Events are a distinct positive-only bonus pool. They are not the
+  Scoreboard Events described above and do not change the board layout.
+- The Birthday Finale appears after the configured number of normal questions
+  has been completed. The default limit is 40; a changed setup limit is honored.
+- If a birthday name is entered, this configured finale takes priority over
+  ordinary score/question win conditions once the normal question cap is met.
+- The finale contains three questions. After each answer or timeout, an
+  independent fixed 20% roll can trigger a positive payout bonus.
+- Birthday Events never deduct points and do not occur during normal board
+  questions, mystery questions, or Birthday Boy/Papa bundles.
+- The Birthday Events button and rules/history modal appear during the finale.
+
+OTHER EVENT SYSTEMS
+-------------------
+- Existing normal per-question events remain separate and unchanged.
+- Mystery unlocks remain separate. Unlock notices are scheduled after Continue
+  returns to the board, and the mystery button remains highlighted while
+  unlocked questions are available. If a mystery notice and a board-event
+  notice are pending together, the mystery notice appears first; the board
+  notice follows after the mystery notice is closed.
+
+BIRTHDAY BOY INTERVIEW TEMPLATE
+-------------------------------
+- BIRTHDAY_BOY_QUESTION_TEMPLATE.json remains included with one three-question
+  bundle, four answers per question, a zero-based correctAnswer index, optional
+  explanation text, and question value bounds.
+- BIRTHDAY_BOY_QUESTION_TEMPLATE_README.txt explains how to copy the completed
+  interview bundle into questions.json > papa. The template is not auto-loaded.
+
+VALIDATION PERFORMED
+--------------------
+- Node JavaScript syntax check.
+- JSON parsing and question-bank structure checks.
+- HTML tag nesting and unique-ID checks.
+- Custom deterministic tests of the scoreboard-event trigger ramp, success
+  reset, all-player rotation duration, pause while active, and shutdown at the
+  normal-question limit.
+- Static checks for distinct Scoreboard Events and Birthday Events controls,
+  pools, modal handlers, and question-phase gating.
+- ZIP archive integrity check after packaging.
+
+TESTING LIMITATION
+------------------
+A complete interactive Chromium and Samsung TV session was not available for
+this release. The custom logic tests and static checks validate the logic and
+structure, but do not establish successful live UI interaction on the TV.

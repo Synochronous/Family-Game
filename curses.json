@@ -1,0 +1,57 @@
+[
+  {
+    "id": "fading-question",
+    "name": "Fading Question",
+    "description": "Every 1.5 seconds, one letter is removed from the question text. Letters at the beginnings of words are more likely to disappear. The timer and answer controls remain active."
+  },
+  {
+    "id": "fading-answers",
+    "name": "Fading Answers",
+    "description": "Every 1.5 seconds, one letter is removed from each answer text. Letters at the beginnings of words are more likely to disappear. Answer buttons remain selectable even when their text is gone."
+  },
+  {
+    "id": "value-roulette",
+    "name": "Value Roulette",
+    "description": "Correct and incorrect answers each roll an independent four-outcome score roulette. Every outcome has an equal 25% chance."
+  },
+  {
+    "id": "virus",
+    "name": "Virus",
+    "description": "Once per affected player's board turn, a 25% chance pulls the cursor toward a random available question without selecting it. Each failed turn adds 2 percentage points."
+  },
+  {
+    "id": "bomb",
+    "name": "Bomb Board",
+    "description": "Six available board clues are marked as bombs. Selecting one immediately deducts one-quarter of its original clue value. Bomb locations remain fixed for two of this player's turns, then reshuffle. Multiple Bomb Board curses may stack."
+  },
+  {
+    "id": "half-time",
+    "name": "Half Time",
+    "description": "Each active stack halves the affected player's normal Jeopardy question timer. One stack gives half time; two stacks reduce the timer to one-quarter. Maximum: two stacks."
+  },
+  {
+    "id": "possessed-cursor",
+    "name": "Possessed Cursor",
+    "description": "Every second, a random enabled answer is at risk of being selected automatically. The chance starts at 2% and rises by 0.33 percentage points after each failed second."
+  },
+  {
+    "id": "dud",
+    "name": "Dud",
+    "description": "Each hint has a 35% chance to eliminate no answer. The normal hint penalty roll still occurs, and the hint use is consumed."
+  },
+  {
+    "id": "coin-flip",
+    "name": "Coin Flip",
+    "description": "When the affected player selects a clue, heads keeps that clue. Tails chooses a higher or lower available tier in the same category, with equal odds."
+  },
+  {
+    "id": "double-roll",
+    "name": "Double Roll",
+    "description": "Each hint makes two independent penalty rolls at the current team chance. Either roll can trigger the curse wheel; only one wheel sequence occurs per hint."
+  },
+  {
+    "id": "infection",
+    "name": "Infection",
+    "description": "When drawn, a different gameplay curse is selected and applied to every player except the player selected by the curse wheel."
+  }
+]

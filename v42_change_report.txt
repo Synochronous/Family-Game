@@ -1,0 +1,39 @@
+FAMILY GAME V42 — GAMEPLAY CURSES AND DISRUPTION SAFETY
+
+CURSE REWORK
+- Removed the social-style curse list and all punishments.
+- Removed the 50/50 Curse/Punishment type wheel. The player wheel remains; one gameplay curse is assigned afterward.
+- Added 13 gameplay curse definitions: Fading Question, Fading Answers, Value Roulette, Reverse Answers, Virus, Bomb Board, Half Time, Possessed Cursor, Dud, Double Wrong, Coin Flip, Double Roll, and Infection.
+- Curses expire per affected player after 8 correct Jeopardy answers or 3 consecutive correct Jeopardy answers, whichever occurs first. Incorrect answers and timeouts reset the consecutive-correct counter.
+- Infection selects a gameplay curse other than Infection and applies that same curse to every player except the player selected by the curse wheel. Each infected player tracks their own expiration progress.
+- Value Roulette uses equal 25% outcomes. Correct: +1/100, +original value, +double value, or +0. Incorrect: -original value, +1/100, +1/5, or -double value.
+- Reverse Answers reverses the four displayed answer positions while preserving the correct underlying answer mapping.
+- Virus: 25% per affected player's board turn, +2 percentage points per failed turn; animates a visual cursor toward a random available clue without clicking it.
+- Bomb Board: six random available clue cells, displayed as bombs for the affected player. Selecting one immediately deducts one-quarter of the original clue value. Positions remain for two of that player's turns, then reshuffle.
+- Half Time halves the affected player's normal Jeopardy question timer.
+- Possessed Cursor: first check occurs on the first timer second, at 2%, increasing by 0.67 percentage points after each failed second. A successful roll animates a visual cursor to and selects a random enabled answer.
+- Dud: 35% chance per hint to remove no answer; the normal penalty roll still runs and the hint use is consumed.
+- Double Wrong randomly marks one incorrect option per question; selecting it doubles the normal wrong-answer loss.
+- Coin Flip: heads keeps the selected clue; tails selects the nearest available higher or lower tier in the same category, direction chosen 50/50 with boundary fallback.
+- Double Roll performs two independent hint-penalty checks at the same current team probability; at least one success triggers one curse-wheel sequence.
+
+HINTS AND WWTBAM
+- Jeopardy high-value-only 50/50 is removed. Normal Jeopardy hints remain available on every regular clue, excluding Mystery Questions, with a maximum of two hint uses per question.
+- WWTBAM/Representative 50/50 remains unchanged.
+
+DISRUPTION SAFETY
+- Existing base and ramp remain 5% and +5 percentage points, capped at 100%; successful events reset to 5%.
+- Reordered eligibility checks so the disruption chance is rolled only when at least one event is available and can safely run. An unavailable event pool does not count as a failed roll or increase chance.
+
+VALIDATION
+- JavaScript syntax and JSON parsing checked after edits.
+- Static checks verify all 13 curse IDs are defined and referenced, and that the obsolete punishment module and Shift+1–6 deduction are removed.
+- A headless browser smoke test was attempted, but navigation was blocked by the execution environment (ERR_BLOCKED_BY_ADMINISTRATOR). Visual timing and Samsung TV runtime behavior therefore remain unverified.
+
+ADDITIONAL STATIC VALIDATION
+- Parsed all four distributed JSON files successfully.
+- Validated all 288 normal question records: each has four A–D choices and a valid A–D answer key.
+- Confirmed six configured categories and six standard value tiers.
+- Confirmed 13 curse IDs are present in the curse catalogue and referenced by main.js.
+- Confirmed no duplicate HTML IDs, no missing local HTML assets, and no punishments.json in the package.
+- Score changes are stored as whole points. Fractional Value Roulette payouts are rounded to the nearest whole point by the existing score engine (for example, 1/100 of $250 becomes $3).

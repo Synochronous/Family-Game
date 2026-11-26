@@ -1,0 +1,22 @@
+{
+  "birthdayQuestions": [
+    {
+      "id": "birthday-interview-q01",
+      "section": "Birthday Boy Interview • Question 1",
+      "questions": [
+        {
+          "id": "birthday-interview-q01-single",
+          "question": "REPLACE WITH ONE INTERVIEW QUESTION",
+          "answers": [
+            "CORRECT ANSWER",
+            "WRONG ANSWER 1",
+            "WRONG ANSWER 2",
+            "WRONG ANSWER 3"
+          ],
+          "correctAnswer": 0,
+          "note": "Optional short explanation."
+        }
+      ]
+    }
+  ]
+}

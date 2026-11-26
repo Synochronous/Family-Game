@@ -1,0 +1,81 @@
+NOTE — HISTORICAL VERSION
+========================
+This report describes v35 and predates the corrected separation implemented in v36. In v36, Scoreboard Events are board-wide, non-scoring disruptions; Birthday Events are a separate positive-only bonus pool used only during the Birthday Finale after the normal question limit.
+
+FAMILY GAME V35 — SFX-ONLY AUDIO, SCOREBOARD EVENTS, MYSTERY NOTICE, BIRTHDAY BOY TEMPLATE
+=====================================================================================
+
+AUDIO
+-----
+- Removed all background and menu music playback, question soundtracks, music
+  controls, music playback code, and bundled music assets.
+- Retained the Sound Effects toggle and SFX volume control.
+- Retained one-shot sound effects for question openings, answers, timeouts,
+  mystery unlocks, scoreboard transitions, score changes, hover interactions,
+  wheel spins, and countdown cues.
+- Removed the old audio/ soundtrack directory from the package.
+
+SCOREBOARD EVENTS
+-----------------
+- Added a persistent Scoreboard Events section directly below the Jeopardy
+  board. It displays the four birthday-finale event types and their bonus ranges.
+- Shows whether the Birthday Finale is pending, active, or completed.
+- Records actual triggered event names and the bonus result during the current
+  game. The event history is refreshed immediately when an event triggers.
+- The event pool can also be opened from the board button and the button on the
+  Birthday Finale question screen.
+- Preserved the independent 20% positive-only event roll after each of the
+  three birthday-finale answers or timeouts. The existing reward definitions
+  and payout behavior were not changed.
+
+MYSTERY UNLOCK NOTICE
+---------------------
+- The unlock roll still occurs after completed normal Jeopardy questions.
+- Preserved the existing 8% starting chance, +4 percentage-point increase
+  after each miss, 60% cap, and automatic unlock of remaining questions when
+  six normal questions remain.
+- When an unlock occurs, the notification is now opened 120 ms after Continue
+  activates the board/results screen, rather than relying on animation-frame
+  scheduling. A fallback toast remains if the modal is missing.
+- The mystery button continues to show the number of unlocked questions and
+  remains highlighted while questions are available.
+
+BIRTHDAY BOY INTERVIEW TEMPLATE
+-------------------------------
+- Added BIRTHDAY_BOY_QUESTION_TEMPLATE.json with one three-question bundle.
+- Every question includes four answer choices, a zero-based correctAnswer
+  field (0=A, 1=B, 2=C, 3=D), optional explanation text, and value bounds.
+- Added BIRTHDAY_BOY_QUESTION_TEMPLATE_README.txt with exact instructions for
+  copying the bundle into questions.json > papa after the interview.
+- The template is not loaded automatically; questions.json retains an empty
+  papa array until the host deliberately inserts a completed interview bundle.
+
+PRESERVED CONTENT
+-----------------
+- 288 standard Jeopardy questions remain in the bank.
+- 24 mystery questions remain in the source data; the existing 12-question
+  in-game pool limit remains unchanged.
+- Existing Math accessibility, point penalties, answer sizing, events, curses,
+  punishments, representative mode, and offline MathJax assets are preserved.
+
+VALIDATION
+----------
+- Node JavaScript syntax check: passed.
+- All packaged JSON files: parsed successfully.
+- HTML IDs: 154 unique IDs, no duplicates.
+- Standard questions: 288.
+- Mystery source questions: 24.
+- Birthday Boy template: one bundle, exactly three questions, four answers per
+  question, and valid correct-answer indices.
+- Scoreboard Events panel, modal, open/close handlers, and event-history
+  rendering: static structure checks passed.
+- Mystery unlock scheduling and close behavior: static structure checks passed.
+- Background music and soundtrack assets: none remain in the package.
+- Sound-effect controls and core one-shot effect functions: present.
+- ZIP integrity: checked separately after packaging.
+
+TESTING LIMITATION
+------------------
+A full interactive browser session and Samsung TV playback session were not
+available for this build. Static structure, JavaScript syntax, and data checks
+passed; actual device interaction should still be tested on the target TV.

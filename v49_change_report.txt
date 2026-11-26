@@ -1,0 +1,23 @@
+FAMILY GAME V49 — SINGLE-QUESTION BIRTHDAY BOY AND STREAK PAYOUT
+
+Birthday Boy format
+- Replaced three-question bundles with individually selectable one-question entries.
+- Added 16 interview questions with four multiple-choice answers each.
+- Omitted the two interview prompts that did not yet have supplied answers: funniest baby moment and most memorable funny moment.
+- Distractors use simple, familiar concepts suitable for a five-year-old audience.
+- Existing normal Jeopardy question bank and V48 Bomb Board / Half Time changes are preserved.
+
+Streak scoring
+- Birthday Boy streaks are tracked independently per team.
+- Each consecutive correct answer adds 0.1 to the multiplier.
+- First correct answer pays ×1.1; the multiplier caps at ×2.0 (10 consecutive correct answers).
+- Incorrect answers and timeouts reset that team's streak to zero.
+- No three-question perfect-bundle bonus, birthday bundle multiplier, or bundle payout remains in the Birthday Boy question flow.
+- The base question value remains randomized from $100 to $250 unless an entry defines another range.
+
+Validation
+- node --check main.js passed.
+- questions.json parses successfully.
+- 16 Birthday Boy entries validated; each has exactly one question, four answers, a valid correct-answer index, and a unique entry ID.
+- All 288 regular Jeopardy questions retained.
+- Full browser and Samsung TV interaction testing was not available; runtime behavior remains unverified.

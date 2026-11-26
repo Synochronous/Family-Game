@@ -1,0 +1,46 @@
+FAMILY GAME V39 — EQUAL TEAM EXPOSURE FOR BOARD DISRUPTIONS
+
+BASE
+- Built from v38. Existing question banks, event pools, scoring rules, separate Birthday Finale events, Mystery Question unlock system, SFX, MathJax assets, and Birthday Boy interview template are retained except for the fairness changes described here.
+
+CORE FAIRNESS RULE
+- Board disruptions now use a per-team affected-turn allowance, not a single global consecutive-turn countdown.
+- The player/team whose completed clue triggered a disruption is excluded. The event begins with the next eligible clue turn.
+- Every participating team receives exactly the same number of affected clue turns.
+- For a two-team game, a 2-turn event means 1 affected turn per team; a 4-turn event means 2 affected turns per team.
+- For games with 3–6 participating teams, each team still receives the same 1 or 2 affected turns, so the total event length scales with the number of participating teams.
+- If one team reaches its allowance before another team, the disruption stops affecting that team's later turns while the remaining teams finish their equal share. Those extra turns do not count toward event duration.
+- The team that selected the clue owns the event turn. A steal answer does not transfer the exposure count to the stealing team. This prevents steals from changing which team's allowance is consumed.
+- Empty teams are skipped in the starting turn selection and normal turn advancement so the event quota cannot stall on an unassigned team.
+- No new board-disruption rolls or probability increases occur while any team still has an active share. A successful event resets the chance to 5%; failed rolls continue to add 2.5 percentage points.
+
+EVENT DURATIONS
+- Category Mix-Up, X Marks the Values, Board-Wide Value Boost, Tier Rebalance, and Category Lock: randomly 1 or 2 affected turns per team (2 or 4 total turns in a two-team game).
+- Multiplier Round and High Stakes Only: exactly 1 affected turn per team (2 total turns in a two-team game).
+- Mystery Mix-In: 1 affected turn per team (one team rotation in a two-team game). It retains the secret tile and replacement behavior. If a team that has already used its allowance selects the hidden tile's cell, that team receives the original normal clue and the hidden Mystery replacement relocates for the teams still eligible. If an eligible team selects the hidden Mystery tile, that normal clue is consumed and another unused Mystery replacement can be inserted for the remaining teams, giving each team the same opportunity. An unused replacement is restored when the event ends.
+
+TEAM-SCOPED PRESENTATION / SCORING
+- A team's own allowance determines whether the current board displays the disruption. A team that has already received its full share sees the normal board and normal clue values while the other teams finish their share.
+- Value boost, tier rebalance, high-tier restriction, category isolation, category shuffle, and X value hiding are all applied only to a team's eligible affected turns.
+- Guaranteed multiplier applies only to a regular clue owned by a team that still has an affected turn. Mystery Questions remain excluded.
+- The Mystery Mix-In remains half of the Mystery Question's original value when correct and one-tenth of its original value as a penalty on wrong answer or timeout. Normal Mystery Question penalty remains one-fifth.
+
+PRESERVED FEATURES
+- Eight board disruption types remain in the event pool.
+- Removed persistent disruption-pool panel remains removed; only the temporary event announcement is shown.
+- Birthday Events remain separate and only occur during the Birthday Finale.
+- Background music remains removed. Sound effects and their controls are preserved.
+- Normal question bank remains 288 questions; Mystery Question bank remains 24 questions.
+
+VALIDATION PERFORMED
+- JavaScript syntax check passed.
+- All bundled JSON files parsed successfully.
+- 288 normal questions and 24 Mystery Questions verified.
+- 155 HTML IDs verified unique.
+- Two-team simulations passed for both 1 and 2 affected turns per team, including consecutive turns by one team.
+- 1,000 randomized turn-order simulations across 2–6 teams passed; every participating team received exactly the same affected-turn count, with no team exceeding its allowance.
+- Static integration checks passed (11/11), including team-scoped board effects, team-specific multiplier application, clue-owner accounting for steals, and Mystery replacement relocation.
+- ZIP integrity is checked separately after packaging.
+
+LIMITATION
+- This is automated source/data/turn-order validation, not a live browser or Samsung TV playthrough. Visual behavior on the target device still needs interactive confirmation.

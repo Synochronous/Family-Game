@@ -1,0 +1,68 @@
+FAMILY GAME V40 — BOARD EVENT ODDS AND CATEGORY-LOCK SAFETY
+
+BASE
+- Built from v39.
+- Background music remains removed. Existing sound-effect code and controls are retained.
+- Birthday Finale events remain separate from board disruptions.
+- The 288-question regular Jeopardy bank and Birthday Boy interview template are retained.
+
+BOARD-DISRUPTION TRIGGER
+- Board disruptions now begin at a 4% trigger chance.
+- Each failed probability roll increases the chance by 2.5 percentage points, capped at 100%.
+- A successful disruption resets the next roll to 4%.
+- No disruption roll or probability increase occurs while a board disruption is active.
+- If the random roll succeeds but no event can safely run with the remaining board/questions, no disruption starts and the current probability is preserved. This is not counted as a failed roll.
+- These changes apply only to the board-disruption pool. The separate question-scoped event chance and normal Mystery unlock chance are unchanged.
+
+CATEGORY LOCK SAFEGUARDS
+- Category Lock is eligible only when at least one category has enough unplayed board questions for every participating team's selected duration.
+- The short duration requires at least one available clue per participating team.
+- The long duration requires at least two available clues per participating team.
+- Category Lock is omitted from the event pool when no category meets the selected safety conditions. It cannot lock the board with an unusable category.
+- A live safety check runs before the board is rendered. If the isolated category unexpectedly has fewer remaining clues than the total outstanding team turns, the event ends and all categories are restored.
+- High Stakes Only receives a corresponding eligibility check and live safety check: there must be enough remaining $1,000+ clues for every team's affected turn.
+
+MYSTERY MIX-IN AND MYSTERY BANK
+- Corrected the Mystery Question pool size from 12 to 24. The previous runtime constant sliced the 24 questions in the JSON file down to the first 12.
+- All 24 Mystery Questions are now loaded and available to the unlock/reservation system.
+- Mystery Mix-In reserves distinct unused Mystery Questions for the participating teams; reserved IDs cannot be opened from the normal Mystery menu or selected by a normal unlock roll during the event.
+- The hidden replacement can occupy a cell with only one regular clue remaining; the previous code incorrectly required at least two and could exclude valid board cells.
+- The lower-tier replacement weighting remains modestly higher than the higher-tier weighting.
+- If a reserved Mystery replacement expires unselected, its original normal clue is restored. If the replacement is selected, the original normal clue is consumed, preserving the normal board question count.
+- Standalone Mystery-menu questions do not count as board-disruption exposure. A Mystery Mix-In question selected from the board does count.
+- Normal Mystery Questions retain a 1/5 penalty. Mystery Mix-In retains half of the Mystery Question's original value when correct and a penalty of 1/10 of that original value when wrong or timed out.
+
+TEAM-FAIR EVENT DURATION
+- The player whose clue triggers a disruption remains excluded from its duration.
+- Each participating team receives the same one- or two-turn affected allowance.
+- Steal answers do not transfer the event-turn count from the team that selected the clue; the clue-owning team receives the exposure count.
+- Only normal board clues and board-inserted Mystery clues consume event exposure. Standalone Mystery-menu questions and Birthday Boy/Papa bundles do not, because they do not receive the board disruption.
+- No new board-disruption trigger roll occurs while a disruption remains active.
+
+PRESERVED BOARD-DISRUPTION POOL
+- Category Mix-Up
+- X Marks the Values
+- Mystery Mix-In
+- Board-Wide Value Boost
+- Tier Rebalance
+- Multiplier Round
+- High Stakes Only
+- Category Lock
+
+VALIDATION PERFORMED
+- JavaScript syntax check passed.
+- All bundled JSON files parsed.
+- Regular bank validated: six categories, six values, eight questions per category/value cell, 288 total.
+- Mystery bank validated: 24 unique questions, each with eight answer choices and a valid correct-answer index.
+- Production source verified to contain exactly the eight intended board disruptions.
+- Runtime tests passed for 4% trigger, +2.5 percentage-point miss ramp, 100% cap, and reset to 4% after success.
+- Runtime tests passed for Category Lock's one-/two-turn eligibility and its insufficient-clue failsafe.
+- Runtime tests passed for High Stakes Only's high-tier clue eligibility.
+- Runtime tests passed for equal team quotas, including consecutive turns by one team.
+- Runtime tests passed for reserved Mystery Question protection and restoration behavior.
+- Runtime penalty calculations checked for normal Mystery (1/5) and Mystery Mix-In (1/10 of original value).
+- HTML IDs checked for uniqueness.
+- ZIP integrity checked after packaging.
+
+LIMITATION
+- Automated source, data, and targeted runtime checks were completed. This is not a full interactive browser or Samsung TV playthrough; on-device presentation and live play still need confirmation.

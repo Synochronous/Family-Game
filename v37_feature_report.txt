@@ -1,0 +1,25 @@
+FAMILY GAME V37 — BOARD DISRUPTION AND MYSTERY PENALTY UPDATE
+
+Changes from v36
+1. Category Mix-Up: category headings are reassigned among columns; the original question pools remain in their columns. The true question category is revealed after a tile is selected. Tile values remain visible.
+2. X Marks the Values: category names remain visible; every dollar amount on board tiles is replaced by X. The actual value is revealed after selection.
+3. Crossed Wires has been removed. The board disruption pool now contains only Category Mix-Up, X Marks the Values, and Mystery Mix-In.
+4. Category Mix-Up and X Marks the Values each last a randomly selected 2 or 4 consecutive player turns. The player whose completed question triggered the event is skipped; counting begins with the next player in the normal turn order. This is a player-turn duration, not a full roster rotation.
+5. Mystery Mix-In places one unused Mystery Question on a random available board cell for one full player rotation. The inserted question cannot simultaneously be opened from the separate Mystery menu while reserved on the board. If it is not selected before the rotation ends, it returns to its prior unlock state. Correct answer awards half of its original value; wrong answer or timeout deducts one-tenth of its original value. It counts toward the normal question limit.
+6. Mystery Questions opened from the dedicated Mystery menu now deduct one-fifth of their question value for wrong answers and timeouts. This is independent from the board-inserted Mystery Mix-In penalty.
+7. While a board disruption is active, no further disruption rolls occur and the trigger probability does not increase. The chance begins at 5%, rises by 2.5 percentage points after each failed roll, caps at 100%, and resets to 5% after an event ends.
+8. Removed the persistent BOARD-WIDE DISRUPTION POOL / Scoreboard Events panel, button, and rules modal. One-time event-trigger announcements and history entries remain.
+9. Birthday Events remain separate and unchanged: they are only available during the three-question Birthday Finale after the configured normal question cap (40 by default), and use a fixed 20% positive-only payout roll after each birthday answer or timeout.
+10. Background and question music remain removed. Web Audio-generated sound effects and the Sound Effects toggle/volume control remain.
+11. Incorrect-answer feedback now displays the actual deduction, including the one-fifth and one-tenth Mystery penalties.
+
+Validation performed
+- JavaScript syntax check.
+- JSON parse checks for all bundled JSON files.
+- HTML ID uniqueness check.
+- Source assertions for the exact three board disruptions, category/value display behavior, 2-or-4 player-turn duration, skipped triggering turn, full-rotation Mystery Mix-In, reward/penalty arithmetic, mystery-menu reservation, removed obsolete panel/modal/button, and retained event announcement/Birthday Events UI.
+- Verified no background-music or question-music asset files or controls remain; synthesized sound effects and SFX controls are present.
+- Confirmed non-target assets from v36 are unchanged.
+- ZIP integrity check.
+
+Device/browser interaction was not verified in a live Samsung TV session.

@@ -1,0 +1,19 @@
+FAMILY GAME V51 — BIRTHDAY BOY QUESTION FLOW FIX
+
+Changes
+- The 16 interview questions are now loaded from questions.json under the birthdayQuestions key.
+- The old final-board click no longer launches the unrelated hard-coded calendar quiz.
+- The final board choice opens the actual mode selector.
+- Mode 1: three randomly selected unused Birthday Boy questions, sequentially.
+- Mode 2: host selects one unused Birthday Boy question.
+- Both modes use the same question data and team streak multiplier (+0.1 per correct answer, capped at x2.0). Wrong answers and timeouts reset the team streak.
+- No bundle completion bonus or separate birthday-event multiplier is applied in this flow.
+- Completing either mode at the finale ends the game and displays results.
+- User-facing labels no longer call these questions “Papa” questions.
+- The data loader retains a legacy `papa` fallback for older custom question files, but the shipped data and template use `birthdayQuestions`.
+
+Validation
+- JavaScript syntax check: passed (`node --check`).
+- JSON parse and 16-question structure checks: passed; each entry contains one question, four answers, and a valid correct-answer index.
+- ZIP integrity check: passed (`unzip` test).
+- Full browser/Samsung TV playthrough: not performed.

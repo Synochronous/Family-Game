@@ -1,0 +1,42 @@
+FAMILY GAME v21 — BALANCED SCIENCE & NON-CALCULUS MATH REVISION
+
+Scope
+- Replaced all 48 regular Science questions. The set now covers biology, chemistry, physics, Earth science, and environmental science rather than treating Science as a physics category.
+- Physics accounts for 12 of 48 regular Science questions (25%). The other questions are distributed across biology, chemistry, Earth science, and environmental/ecological reasoning.
+- Replaced all 48 regular Math questions. Function notation, composition, inverse functions, piecewise functions, sequences, probability, statistics, geometry, algebra, and applied models remain. No calculus is used.
+- Replaced all five Math special questions that previously used calculus. They now test functions, algebraic reasoning, combinatorics, and multi-step quantitative reasoning.
+- Replaced the five physics-heavy Science special questions with biology, chemistry, and environmental-science problems.
+- All other categories, game engine files, styling, and events are preserved from v20.
+
+Difficulty approach
+- Higher-value Math questions use function relationships, parameter constraints, conditional probability, polynomial remainders, recurrence relations, and optimization under constraints without derivatives.
+- Higher-value Science questions use multi-step genetics, equilibrium, stoichiometry, environmental models, and energy calculations. Physics remains present but no longer dominates.
+- Lower-value questions were not intentionally made easier; the priority was subject balance and removing calculus, while preserving critical-thinking style.
+
+Validation
+- Exactly 288 regular questions, with 8 questions in each of the 36 category/value groups.
+- Unique IDs, four distinct choices, valid answer keys, and non-empty explanations.
+- Correct answer positions balanced two each across A/B/C/D in each replaced category/value group.
+- Math question bank and Math special menu scanned for calculus terminology and derivative/integral notation.
+- Numerical checks performed on the revised algebra, probability, stoichiometry, genetics, gas-law, and energy calculations.
+- JavaScript syntax, JSON parsing, and ZIP integrity checked.
+- index.html, main.js, style.css, and events.json remain byte-for-byte identical to v20.
+
+Content note
+Automated validation cannot replace live playtesting or expert review of every interpretation. The next review wave can focus on any remaining questions that players find too easy, ambiguous, or misleading.
+
+V23 CONTENT UPDATE
+- The V23 distribution retains 288 normal questions across the original six categories and six value tiers.
+- Eight Math questions were revised for a modest difficulty reduction; three Science calculation questions were simplified slightly.
+- All modified questions retain four distinct choices, a single answer key, and an explanation. The full per-question changes are documented in v23_feature_report.txt.
+- Math remains free of calculus content.
+
+
+V34 MATH ACCESSIBILITY REVISION
+-------------------------------
+The 48 Math questions were rewritten for a family audience. The mathematical
+processes are familiar middle-school topics: whole-number operations, fractions,
+percentages, ratios, geometry, probability, sequences, counting, and logic.
+Higher values increase the number of constraints and reasoning steps rather than
+relying on advanced algebra, calculus, or specialized formulas. The bank retains
+8 Math questions at each of the six standard values.

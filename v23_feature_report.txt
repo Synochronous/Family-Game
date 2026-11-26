@@ -1,0 +1,58 @@
+NOTE — HISTORICAL VERSION
+========================
+This report describes the event behavior in its original version. Version 36 supersedes it: Scoreboard Events are board-wide, non-scoring disruptions; Birthday Events are a separate positive-only pool used only during the Birthday Finale after the normal question limit.
+
+FAMILY GAME v23 — FIXES, DIFFICULTY BALANCE, AUDIO AND FEEDBACK
+
+Base version: v22 (birthday finale, scoreboard events, calculator, graphing and math typography)
+
+1. RUNTIME AND DEPLOYMENT FIXES
+- Defined applyScoreDelta(), the missing score-update function called by normal answers, timeouts, birthday rewards and WWTBAM scoring. It validates the team index, updates the score, refreshes the visible scoreboards/leaderboards and animates the affected score display.
+- Updated the JSON loader to request files from the same directory as index.html. The previous loader first requested a nonexistent data/ directory, which generated 404 messages even when the root-level file existed.
+- Added curses.json and punishments.json to the distribution. The added prompts are brief, non-physical and suitable for the available player age groups.
+- Optional data files now use a safe fallback without stopping game initialization.
+- Added an inline SVG favicon and included favicon.ico as a fallback asset.
+
+2. MATH DIFFICULTY — SMALL REDUCTION
+- Replaced 8 of the 48 Math questions (16.7%). The revised questions emphasize direct arithmetic, proportions, substitution, independent probability, two-equation reasoning, discounts/tax, and practical applications.
+- The highest-value Math questions remain multi-step; the bank was not converted into elementary arithmetic.
+- Replacements were distributed across $500, $750, $1,000, $1,250 and $1,500 tiers. The $250 set remains unchanged.
+- Math remains calculus-free.
+
+3. SCIENCE DIFFICULTY — LIGHT REDUCTION
+- Replaced 3 of the 48 Science questions (6.25%), all involving multi-stage calculation.
+- The updated questions still test series-circuit reasoning, specific heat, and conservation of energy with a spring, but reduce the number of simultaneous steps.
+- The rest of the Science question bank is unchanged.
+
+4. ANSWER ANIMATIONS
+- Correct answers receive an animated confirmation and particle burst.
+- $1,000 and $1,500 answers receive stronger visual effects; $1,500 uses the most pronounced success treatment.
+- Incorrect answers receive a restrained shake and red feedback.
+- Scoreboard cards flash briefly when a score changes.
+- Reduced-motion preferences disable the motion effects.
+
+5. PROCEDURAL GAME AUDIO
+- Added a floating Sound On/Off and volume control.
+- Audio is synthesized in the browser with the Web Audio API; no external tracks, MP3s or network assets are needed.
+- Question-opening cues vary by question value. Correct and incorrect answers have different sounds, with higher-value correct answers using longer, richer success sequences.
+- The Jeopardy board plays a short scoreboard cue whose notes change depending on whether scores are tied or one team is leading. The final-results cue is distinct. Score changes also receive a brief positive/negative cue.
+- At 15 seconds remaining, a quiet tension pattern begins. It changes at 10 seconds and becomes faster and more prominent during the final 5 seconds. It stops when the timer stops, pauses, or the answer is resolved, including while event and penalty overlays are open.
+- Muting immediately silences the audio output. Browser audio begins after the player interacts with the game, in accordance with common autoplay restrictions.
+
+6. CONTENT PRESERVATION
+- The bank remains exactly 288 normal questions across the same six categories and six dollar tiers (48 per category; 8 per category/tier).
+- Only 8 Math and 3 Science questions were edited. Other question content and answer counts were preserved.
+- Existing Jeopardy events, birthday finale, birthday scoreboard event rules, mystery questions, representative mode, calculator, graphing and superscript/subscript display remain in place.
+
+7. VALIDATION
+- JavaScript syntax check passed.
+- All 288 questions remain present with 8 items for each category/value pair; every revised question has four distinct choices and a valid answer key.
+- All packaged JSON files parse correctly.
+- HTML audit found 145 IDs and no duplicate IDs.
+- applyScoreDelta() unit checks passed for positive and negative score changes and invalid team indices.
+- All local files used by the page (HTML, JS, CSS, four JSON files and favicon) returned HTTP 200 from a local static server.
+- Confirmed there are no fetch requests to data/ and no external audio assets.
+- ZIP integrity and packaged file list checked before release.
+
+LIMITATION
+- Static, local-server, and unit-level checks were performed. A full interactive Chromium / Samsung TV smoke test was not available in this environment. Test audio volume and the final-countdown behavior on the playback device before hosting. The browser may require the first game interaction to unlock audio.

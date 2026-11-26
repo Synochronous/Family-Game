@@ -1,0 +1,36 @@
+FAMILY GAME V38 — SECRET MYSTERY REPLACEMENT AND EXPANDED BOARD DISRUPTIONS
+
+BASE
+- Built from v37. All other game content, the separate Birthday Finale event system, the existing mystery unlock system, audio effects, MathJax assets, and the Birthday Boy interview template are preserved unless noted below.
+
+BOARD DISRUPTION MECHANICS (technical record)
+- Retains the 5% starting trigger chance, +2.5 percentage-point increase after a failed roll, and no new roll attempts while an event is active. A successful trigger resets the chance to 5%.
+- Category Mix-Up: shuffles category headings between columns while leaving question pools in place; lasts 2 or 4 consecutive player turns.
+- X Marks the Values: hides board dollar values behind X; lasts 2 or 4 consecutive player turns.
+- Mystery Mix-In: secretly replaces one existing regular clue with an unused Mystery Question. The selected cell is not highlighted or otherwise identified. Each remaining normal clue is a separate candidate with mild per-clue lower-tier weighting (250:1.15, 500:1.12, 750:1.09, 1000:1.06, 1250:1.03, 1500:1.00); this weighting is not exposed in player-facing text. A cell must have at least two normal clues remaining, preventing the replacement tile from being the only enabled tile in an exhausted cell. The reserved Mystery clue remains for one full player rotation. If unselected when the rotation completes, the original normal clue is restored; if selected, the original normal clue is permanently consumed so the Mystery clue replaces it rather than adding an extra question.
+- Board-Wide Value Boost: randomly chooses +$100, +$150, or +$200 and applies the fixed increase to all normal board clues for 2 or 4 player turns. Displayed values, question scores, feedback, and penalties use the modified clue value. Timer length and tier-based weighting preserve the clue's underlying tier.
+- Tier Rebalance: reduces 250/500/750 clues by $100 and increases 1000/1250/1500 clues by $100; lasts 2 or 4 player turns.
+- Multiplier Round: picks a fixed 1.25x–1.35x multiplier for the event and applies it to correct payouts on regular board questions for exactly 2 player turns. The multiplier does not apply to either normal Mystery Questions or the board-inserted Mystery Question. Event-selection weights are 1.50, 1.40, 1.30, 1.20, 1.10, and 1.00 from 250 through 1500, making the event less likely after a higher-tier trigger clue.
+- High Stakes Only: temporarily displays only 1000/1250/1500 clues for exactly 2 player turns. Lower tiers return when the event ends.
+- Category Lock: randomly isolates one category and hides all others for 2 or 4 player turns. The isolated column uses the available board width.
+- The player whose completed question triggered an event is skipped. The triggering player’s turn is not counted; the next 2 or 4 consecutive player turns are counted separately, so an event does not wait for an entire round-robin rotation. Mystery Mix-In instead lasts until every assigned player has taken one turn.
+- All board disruptions affect all teams equally. They do not add or deduct points unless the event explicitly modifies regular clue values or the Multiplier Round applies to a correct answer.
+
+MYSTERY QUESTION RULES
+- A Mystery Question reserved by Mystery Mix-In cannot also be selected through the standard Mystery Question menu or unlocked a second time while reserved. If an already-unlocked question is reserved and the event expires, its unlocked status is restored.
+- Mystery Mix-In retains the existing half-original-value correct payout and one-tenth-original-value wrong/timeout penalty. It counts toward the normal question limit.
+- The regular Mystery Question menu's one-fifth penalty remains unchanged.
+
+BIRTHDAY EVENTS
+- Unchanged and independent. They remain confined to the three-question Birthday Finale after the configured regular-question limit (40 by default).
+
+AUDIO
+- No background music or question music is bundled. Existing Web Audio sound effects and the SFX toggle/volume controls are preserved.
+
+VALIDATION PERFORMED
+- JavaScript syntax check passed with Node.js.
+- questions.json, events.json, curses.json, punishments.json, and the Birthday Boy template parse as JSON.
+- 288 regular questions and 24 Mystery Questions retained.
+- HTML ID uniqueness check passed.
+- Targeted Node tests passed for secret per-clue replacement weighting and exact clue restoration, fixed-value and tier-rebalance calculations, Mystery multiplier exclusion, 2- and 4-player duration accounting, and full player-rotation expiration for Mystery Mix-In. Static checks confirm all eight disruption definitions, reserved-question protection, dynamic clue-value scoring, high-tier/category filtering, and absence of the removed disruption-pool panel.
+- Full browser/Samsung TV interactive testing was not performed; device behavior must still be checked on the target TV.

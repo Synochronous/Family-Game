@@ -1,0 +1,33 @@
+FAMILY GAME V45 — AUDIENCE READABILITY & CURSE QUALITY-OF-LIFE
+
+Changes
+- Removed Reverse Answers from curses.json, curse icons, help text, and answer-index selection logic.
+- Coin Flip now shows its landed face, original clue value, destination direction, and selected tier; it waits for an Okay, continue confirmation before proceeding.
+- Value Roulette now waits for an Okay, continue confirmation after the wheel lands.
+- Coin Flip has a dedicated synthesized metallic spin/landing sound; it no longer uses the wheel-spin sound.
+- Fading Question removes one letter every 3 seconds.
+- Fading Answers removes one letter from each answer every 3 seconds.
+- Word-starting letters and earlier letters receive higher removal weights.
+- Added an audience-facing in-question banner explaining active letter-loss effects and their rate.
+- Added prominent CURSE BROKEN notifications, history records, and a distinct positive sound.
+- Curses now also break after 15 completed Jeopardy turns belonging to the affected player. Existing 8-correct and 3-consecutive-correct conditions remain; the first condition reached ends the curse.
+- Curse list and details show progress toward 8 correct answers, 3 consecutive answers, and 15 personal turns.
+- Removed the MYSTERY STATUS unlock-count card from the Game Status panel.
+- Increased typography and spacing in the Jeopardy left panel for audience readability.
+- Penalty risk displays a visible percentage meter and severity color: green (low), amber (elevated), orange (high), red (critical).
+- Updated help content and curse descriptions.
+
+Validation
+- Node.js JavaScript syntax check passed.
+- All 4 root JSON files parsed successfully.
+- All 288 normal Jeopardy questions validated for required fields, A-D choices, and answer letters.
+- 11 unique curse definitions validated; Reverse Answers absent.
+- Coin and roulette confirmation flow references checked.
+- Coin sound is separate from wheel-spin audio.
+- 15-turn expiration and curse-break notification paths checked.
+- 155 HTML IDs are unique.
+- CSS braces are balanced and obsolete opacity-fade animation removed.
+- Core assets present and archive integrity checked.
+
+Runtime limitation
+A full interactive browser and Samsung TV playthrough was not available in this environment. Static checks do not certify every live interaction.

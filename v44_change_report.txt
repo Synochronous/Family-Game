@@ -1,0 +1,38 @@
+FAMILY GAME V44 — HINT THRESHOLDS, ACTIVE EFFECT INDICATORS, AND BOARD LAYOUT
+
+Requested rule correction
+- $250, $500, and $750 Jeopardy questions can use hints until exactly one answer remains.
+- $1,000, $1,250, and $1,500 Jeopardy questions can use hints until exactly two answers remain (50/50).
+- The corrected threshold is applied consistently to both hint-button availability and the useHint() action.
+- The host-help instructions now describe the corrected thresholds.
+- WWTBAM 50/50 remains unchanged; Jeopardy high-value 50/50 remains removed.
+
+Visual improvements
+- Jeopardy board side columns are narrower, expanding the central board area.
+- Question-value tiles use larger, higher-contrast values and clearer hover feedback.
+- Board category headers receive improved contrast and depth.
+- Scoreboard side-panel cards are more compact to give the board more usable width.
+- The question-header question value is larger and more prominent.
+- Active curses now have individual visual icons, affected-player and team labels, a current-turn marker, and separate progress indicators for total correct answers and consecutive correct answers.
+- The active board-disruption card now shows its icon, description, remaining eligible team turns, completed team count, and a duration progress bar.
+- The Reverse Answers description was corrected: answer text and A–D positions remain visually fixed while the selection mapping is reversed.
+
+Preserved mechanics
+- Possessed Cursor: 2% base chance, +0.33 percentage points per failed second.
+- Virus: 25% base chance, +2 percentage points per failed affected-player turn; it moves the cursor but does not auto-select a question.
+- The 12-curse pool remains unchanged, with Double Wrong removed.
+- Existing coin flip and Value Roulette animations are retained.
+- Existing question bank, timer, score logic, event behavior, and WWTBAM lifelines are otherwise preserved.
+
+Validation
+- JavaScript syntax check passed (node --check main.js).
+- All four JSON files parsed successfully.
+- All 288 normal questions were checked for four answer choices, valid answer indexes, and unique IDs.
+- 12 gameplay curse definitions remain; Double Wrong is absent from active curse definitions and UI/code references.
+- HTML IDs are unique.
+- All local HTML asset references resolve within the package.
+- CSS parsed with zero stylesheet syntax errors.
+- ZIP integrity test passed.
+
+Testing limitation
+- A complete interactive browser and Samsung TV playthrough was not completed in this environment. Static source/data/package checks passed, but this is not a runtime certification.

@@ -1,0 +1,33 @@
+FAMILY GAME V52 — BIRTHDAY BOY MODE AND FINALE FIX
+
+User-requested behavior
+- The user chooses one Birthday Question Format in Jeopardy Game Setup before starting the game.
+- The selection is persistent for that game. The finale does not ask for a second format choice.
+- The final tile runs the chosen format using the actual Birthday Boy interview questions.
+
+Changes
+- Added one Birthday Question Format setting to Jeopardy Game Setup: 3-Question Bundle or Individual Question.
+- 3-Question Bundle automatically selects three unused questions from the 16 Birthday Boy interview questions and presents them sequentially.
+- Individual Question opens a list of the unused Birthday Boy interview questions and runs the selected question.
+- Regular Birthday Question selections use the same configured format for consistency.
+- The game reserves enough unused interview questions for the selected finale format during regular board play.
+- The final results screen appears only after the selected finale sequence has been completed; bundle mode therefore requires all three questions.
+- Correct-answer counts and result summaries use the selected round length (3 or 1), not a hard-coded 0/3 count.
+- Birthday Boy timeouts count as attempts and reset the team's streak; a timeout advances the round rather than terminating it early.
+- Team streak scoring remains +0.1 multiplier per consecutive correct answer, starting at ×1.1 and capped at ×2.0; incorrect answers/timeouts reset it.
+- Each correct answer pays immediately. There is no bundle-completion bonus.
+- Removed the obsolete unrelated calendar-trivia questions and separate Birthday Events/bonus system.
+- All user-facing question labels use Birthday Boy / Birthday Questions, not Papa Questions.
+- Server/mobile/desktop redesign was not started.
+
+Validation
+- `node --check main.js`: passed.
+- Birthday interview pool: 16 entries; one question each; four answers each; valid correct-answer indexes; unique IDs.
+- Normal Jeopardy question pool: 288 entries retained.
+- Browser interaction test — Bundle: passed; three distinct interview questions appeared sequentially and results showed 3/3.
+- Browser interaction test — Individual: passed; all 16 entries were available and one selected question completed with results showing 1/1.
+- Browser interaction test — Wrong answer: passed; bundle continued through all three questions and results showed 2/3.
+- Browser interaction test — Timeout: passed; all three questions timed out, each advanced, and results showed 0/3 rather than ending early.
+- Browser tests reported no uncaught JavaScript errors.
+- ZIP integrity check: to be completed after packaging.
+- Actual Samsung TV / physical-device playthrough: not performed.

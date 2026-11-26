@@ -1,0 +1,25 @@
+FAMILY GAME V43 — GAMEPLAY CURSE AND BOARD EVENT ADJUSTMENTS
+
+Changes
+1. Removed the Double Wrong curse from the active curse pool and answer-resolution logic.
+2. Possessed Cursor remains at a 2% starting probability and now increases by 0.33 percentage points after each failed second.
+3. Category Mix-Up now physically rearranges complete category columns, keeping each category's clues with its heading.
+4. X Marks the Values now rearranges category columns and shuffles the hidden value-tier positions within each category. Values and remaining clue counts are concealed while the event is active, reducing opportunities to infer the hidden tier from the board.
+5. Coin Flip now shows an animated coin and a visible route from the original clue value to the final tier. Heads keeps the original tier. Tails randomly chooses higher or lower; if that direction has no eligible clue, it uses the opposite direction when possible.
+6. Value Roulette now spins a four-outcome wheel before applying the selected score result. Each outcome has an equal 25% chance. Correct-answer outcomes: gain 1/100, gain the original value, gain double, or gain nothing. Incorrect-answer outcomes: lose the original value, gain 1/100, gain 1/5, or lose double.
+7. Reverse Answers leaves the answer text and A–D labels in their normal visual positions but reverses the selection mapping.
+8. Hints are repeatable until the configured remaining-choice limit: for $250–$750 clues, stop at two choices remaining; for $1,000+ clues, stop at one choice remaining. This is not a two-use cap.
+9. Dud retains its 35% chance to remove no answer; the regular hint penalty check still occurs.
+10. WWTBAM 50/50 remains available. Jeopardy high-value 50/50 remains removed.
+
+Validation
+- Node.js syntax check passed for main.js.
+- questions.json, events.json, curses.json, and BIRTHDAY_BOY_QUESTION_TEMPLATE.json parsed successfully.
+- All 288 normal questions have four A–D choices, a valid answer key, and unique IDs.
+- 12 active curse definitions remain; Double Wrong is absent from the active main.js, curses.json, and index.html.
+- HTML contains 155 unique IDs and all referenced local HTML assets exist.
+- style.css parsed without top-level CSS syntax errors.
+- ZIP integrity checked separately before delivery.
+
+Testing limitation
+A full interactive browser / Samsung TV playthrough was not completed. Headless Chromium stalled in this execution environment, so this report does not claim runtime certification.
